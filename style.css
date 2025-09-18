@@ -1,0 +1,225 @@
+/* Palet Warna:
+   #1f2a40 - Biru gelap (untuk latar belakang)
+   #2c3e50 - Biru keabu-abuan (untuk elemen)
+   #ecf0f1 - Abu-abu terang (untuk teks)
+   #3498db - Biru cerah (untuk aksen)
+*/
+
+/* --- Gaya Umum --- */
+body {
+    font-family: 'Roboto', sans-serif;
+    margin: 0;
+    line-height: 1.6;
+    background-color: #1f2a40;
+    color: #ecf0f1;
+    transition: background-color 0.5s ease;
+    /* Tambahkan margin bawah agar konten tidak tertutup navbar bawah */
+    margin-bottom: 5rem;
+}
+
+h1, h2, h3 {
+    color: #3498db;
+    margin-top: 0;
+}
+
+ul {
+    list-style: none;
+    padding: 0;
+}
+
+a {
+    text-decoration: none;
+    color: #3498db;
+    transition: color 0.3s ease;
+}
+
+a:hover {
+    color: #ecf0f1;
+}
+
+/* --- Header --- */
+.header {
+    background: #2c3e50;
+    padding: 1.5rem 2rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 2px solid #3498db;
+    animation: fadeInDown 1s ease-in-out;
+}
+
+.logo {
+    font-size: 1.8rem;
+    font-weight: 700;
+}
+
+.navbar ul {
+    display: flex;
+    gap: 1.5rem;
+}
+
+.navbar a {
+    color: #ecf0f1;
+    font-weight: 700;
+    transition: color 0.3s ease, transform 0.3s ease;
+}
+
+.navbar a:hover {
+    color: #3498db;
+    transform: translateY(-2px);
+}
+
+/* --- Main Content (Flexbox) --- */
+.main-content {
+    padding: 2rem;
+    max-width: 1200px;
+    margin: auto;
+    display: flex;
+    gap: 2rem;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+
+.aside {
+    flex: 1;
+    min-width: 250px;
+}
+
+.content-section {
+    flex: 3;
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+    min-width: 300px;
+}
+
+.article {
+    background: #2c3e50;
+    padding: 2rem;
+    border-radius: 10px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+    transform: translateY(0);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.article:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+}
+
+/* --- Profile Card di Aside --- */
+.profile-card {
+    background: #2c3e50;
+    padding: 2rem;
+    text-align: center;
+    border-radius: 10px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+    transform: translateY(0);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.profile-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+}
+
+.profile-image {
+    width: 150px;
+    height: 150px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 3px solid #3498db;
+    margin-bottom: 1rem;
+    transition: transform 0.3s ease;
+}
+
+.profile-image:hover {
+    transform: scale(1.05);
+}
+
+.role {
+    color: #ecf0f1;
+    font-weight: 700;
+    margin-top: 0;
+}
+
+.contact-links a {
+    color: #3498db;
+    font-weight: 700;
+    transition: color 0.3s ease, transform 0.3s ease;
+}
+
+.contact-links a:hover {
+    color: #ecf0f1;
+    transform: translateY(-2px);
+}
+
+/* --- Proyek --- */
+.project-image img {
+    max-width: 100%;
+    height: auto;
+    border-radius: 8px;
+    margin-top: 1.5rem;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.3);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.project-image img:hover {
+    transform: scale(1.02);
+    box-shadow: 0 8px 16px rgba(0,0,0,0.4);
+}
+
+/* --- Footer --- */
+.footer {
+    background: #2c3e50;
+    color: #ecf0f1;
+    text-align: center;
+    padding: 1.5rem;
+    margin-top: 2rem;
+    border-top: 2px solid #3498db;
+}
+
+/* --- Navigasi Bawah (Baru) --- */
+.bottom-navbar {
+    background: #2c3e50;
+    position: fixed; /* Menjadikan navbar tetap di tempatnya */
+    bottom: 0;      /* Memposisikan di bagian bawah */
+    left: 0;
+    width: 100%;
+    padding: 1rem 0;
+    box-shadow: 0 -4px 10px rgba(0,0,0,0.2);
+    z-index: 1000;
+}
+
+.bottom-navbar ul {
+    justify-content: center; /* Pusatkan tautan */
+}
+
+/* --- Responsif --- */
+@media (max-width: 768px) {
+    .header {
+        flex-direction: column;
+        text-align: center;
+    }
+    
+    .navbar ul {
+        justify-content: center;
+        margin-top: 1rem;
+    }
+
+    .main-content {
+        flex-direction: column;
+    }
+}
+
+/* --- Animasi --- */
+@keyframes fadeInDown {
+    from {
+        opacity: 0;
+        transform: translateY(-20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
